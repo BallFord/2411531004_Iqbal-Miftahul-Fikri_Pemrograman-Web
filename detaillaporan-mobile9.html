@@ -1,0 +1,776 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Storage dan Database pada ResepKu - Iqbal Miftahul Fikri</title>
+    <link rel="icon" href="images/LogoBallFord.png" type="image/x-icon">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #121212;
+            min-height: 100vh;
+        }
+
+        .report-header {
+            background:
+                linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)),
+                url('images/BgUnand.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0 60px;
+            margin-top: -76px;
+        }
+
+        .content-box {
+            background-color: #1f1f1f;
+            border: 1px solid #333;
+            border-top: 5px solid #ffc107;
+            border-radius: 10px;
+            padding: 40px;
+        }
+
+        .report-text,
+        .report-list,
+        .conclusion-text p,
+        .detail-subsection p,
+        .detail-subsection li {
+            color: #ffffff;
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .report-text p,
+        .conclusion-text p,
+        .detail-subsection p {
+            margin-bottom: 20px;
+        }
+
+        .report-list li {
+            margin-bottom: 10px;
+        }
+
+        .detail-subsection {
+            background-color: #1f1f1f;
+            border: 1px solid #333;
+            border-left: 4px solid #ffc107;
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+
+        .detail-subsection h4 {
+            color: #ffc107;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .detail-subsection h5 {
+            color: #ffc107;
+            font-size: 19px;
+            font-weight: 600;
+            margin: 28px 0 14px;
+        }
+
+        .dash-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .dash-list li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 8px;
+        }
+
+        .dash-list li::before {
+            content: "-";
+            position: absolute;
+            left: 0;
+        }
+
+        .image-placeholder {
+            min-height: 230px;
+            background-color: #121212;
+            border: 2px dashed #555;
+            border-radius: 8px;
+            color: #bdbdbd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            font-size: 16px;
+            margin: 18px auto 26px;
+        }
+
+        .image-placeholder.small {
+            min-height: 180px;
+            max-width: 360px;
+        }
+
+        .image-placeholder.medium {
+            min-height: 220px;
+            max-width: 640px;
+        }
+
+        .image-placeholder.wide {
+            min-height: 260px;
+            width: 100%;
+        }
+
+        .report-image {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 24px auto 32px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background-color: #121212;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+        }
+
+        .report-image.small {
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .report-image.medium {
+            width: auto;
+            max-width: 640px;
+        }
+
+        .report-image.wide {
+            width: 100%;
+        }
+
+        .table-custom {
+            --bs-table-color: #ffffff;
+            --bs-table-bg: #1f1f1f;
+            --bs-table-border-color: #444;
+            color: #ffffff !important;
+            border-color: #444;
+            margin-bottom: 24px;
+        }
+
+        .table-custom th {
+            background-color: #2b2b2b !important;
+            color: #ffc107 !important;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .table-custom td {
+            background-color: #1f1f1f !important;
+            color: #ffffff !important;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 576px) {
+            .content-box {
+                padding: 20px;
+            }
+
+            .detail-subsection {
+                padding: 18px;
+            }
+
+            .detail-subsection h4 {
+                font-size: 20px;
+            }
+
+            .image-placeholder {
+                min-height: 170px;
+                font-size: 14px;
+            }
+
+            .report-image {
+                margin: 16px auto 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/LogoBallFord.png" alt="Logo" width="40" height="40" class="rounded-circle border border-warning">
+                Iqbal M.F.
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portofolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="report.html">Report</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="report-header text-center">
+        <div class="container">
+            <span class="badge bg-primary mb-3 px-3 py-2 fs-6">Aplikasi Mobile</span>
+            <h1 class="text-white fw-bold">Local Storage dan Database pada ResepKu</h1>
+            <p class="text-white-50 mt-3">Dokumentasi Praktikum Persistensi Data Lokal Menggunakan SharedPreferencesAsync, Basis Data SQLite, Abstraksi FavoriteStore, Migrasi Skema Database, dan Pengujian Otomatis pada Aplikasi Flutter</p>
+        </div>
+    </header>
+
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <a href="report.html" class="btn btn-outline-light mb-4">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Kembali ke Halaman Report
+                </a>
+
+                <div class="content-box shadow-lg">
+                    <h3 class="text-warning mb-3">A. Pendahuluan</h3>
+                    <div class="report-text">
+                        <p>
+                            Dalam pengembangan aplikasi mobile, pengelolaan persistensi data lokal merupakan aspek krusial untuk menjaga kenyamanan dan keberlanjutan pengalaman pengguna. Penyimpanan data yang hanya mengandalkan memori sementara akan terhapus secara otomatis setiap kali aplikasi ditutup atau dimulai ulang oleh sistem operasi. Untuk mengatasi keterbatasan tersebut, aplikasi modern memerlukan mekanisme penyimpanan persisten yang terbagi berdasarkan karakteristik datanya, yakni penyimpanan pasangan key value yang ringan untuk preferensi antarmuka pengguna serta basis data relasional terstruktur untuk menyimpan koleksi data kompleks yang tetap dapat diakses secara offline.
+                        </p>
+                        <p>
+                            Pada praktikum ini, konsep penyimpanan lokal diimplementasikan ke dalam aplikasi ResepKu berbasis Flutter dengan memadukan pustaka shared_preferences (SharedPreferencesAsync) dan basis data SQLite. Pengaturan tampilan seperti mode gelap, tata letak grid, dan urutan daftar favorit dikelola melalui SettingsProvider dan dimuat sebelum antarmuka utama dijalankan agar tidak terjadi kedipan tampilan. Sementara itu, data resep favorit beserta catatan pribadi dan riwayat memasak disimpan ke dalam tabel SQLite melalui lapisan abstraksi FavoriteStore, dilengkapi mekanisme migrasi versi basis data serta pengujian otomatis berbasis memori menggunakan InMemorySharedPreferencesAsync dan sqflite_common_ffi.
+                        </p>
+                    </div>
+
+                    <h3 class="text-warning mb-3 mt-4">B. Tujuan</h3>
+                    <p>Tujuan dari praktikum ini adalah:</p>
+                    <ul class="report-list dash-list">
+                        <li>Memahami dan menerapkan penyimpanan preferensi pengaturan aplikasi berbasis pasangan key value secara asinkron menggunakan SharedPreferencesAsync.</li>
+                        <li>Merancang dan mengimplementasikan basis data relasional lokal menggunakan SQLite untuk melakukan operasi CRUD pada daftar resep favorit.</li>
+                        <li>Menerapkan pemisahan tanggung jawab melalui antarmuka abstrak FavoriteStore sehingga state management tidak bergantung secara langsung pada implementasi SQLite.</li>
+                        <li>Mengelola perubahan struktur tabel basis data secara aman melalui mekanisme peningkatan versi dan migrasi skema tanpa menghilangkan data lama milik pengguna.</li>
+                        <li>Melakukan pengujian otomatis pada lapisan penyimpanan data menggunakan implementasi tiruan di memori.</li>
+                    </ul>
+
+                    <h3 class="text-warning mb-4 mt-4">C. Langkah-Langkah</h3>
+
+                    <!-- BAGIAN A -->
+                    <div class="detail-subsection">
+                        <h4>Bagian A — Pengaturan dengan SharedPreferencesAsync</h4>
+
+                        <p><strong>1. Langkah A.1 — Memasang shared_preferences</strong></p>
+                                                <img src="images/laprak9appmob/gambar 1.png" class="report-image medium" alt="Terminal flutter pub add shared_preferences">
+
+                        <p><strong>2. Langkah A.2 — SettingsProvider</strong></p>
+                        <p>Buat file baru dengan nama <code>lib/providers/settings_provider.dart</code>.</p>
+                                                <img src="images/laprak9appmob/gambar 2.png" class="report-image wide" alt="Kode lib/providers/settings_provider.dart">
+                        <p>
+                            Kelas SettingsProvider merupakan turunan dari ChangeNotifier yang bertugas mengelola serta menyimpan preferensi pengaturan tampilan aplikasi, yaitu mode gelap dan tata letak grid, ke penyimpanan lokal perangkat menggunakan SharedPreferencesAsync. Nilai pengaturan saat ini disimpan sementara di dalam atribut lokal <code>_isGrid</code> dan <code>_isDark</code> agar metode <code>build()</code> pada antarmuka dapat langsung membacanya secara sinkron tanpa jeda await, di mana metode <code>load()</code> dipanggil satu kali saat aplikasi dibuka untuk memulihkan data tersimpan, sementara metode <code>setGrid()</code> dan <code>setDark()</code> memperbarui tampilan terlebih dahulu melalui <code>notifyListeners()</code> sebelum menuliskan perubahan secara permanen menggunakan <code>setBool()</code>.
+                        </p>
+
+                        <p><strong>3. Langkah A.3 — Memuat pengaturan di main</strong></p>
+                        <p>
+                            Ganti seluruh isi <code>lib/main.dart</code>. main kini async: pengaturan dibaca sebelum runApp agar tampilan pertama sudah memakai tema yang benar. FavoriteProvider masih versi Modul 8, bagian ini diubah lagi pada Langkah B.6. ThemeProvider dari Latihan 1 Modul 6 tidak didaftarkan lagi karena mode gelap kini disimpan oleh SettingsProvider; hapus file <code>lib/providers/theme_provider.dart</code>. Setelah file itu dihapus, <code>test/widget_test.dart</code> menampilkan error karena masih memakai ThemeProvider. Aplikasi tetap dapat dijalankan, test diperbaiki pada Langkah D.3.
+                        </p>
+                                                <img src="images/laprak9appmob/gambar 3.png" class="report-image wide" alt="Kode lib/main.dart memuat settings sebelum runApp">
+                        <p>
+                            Pada <code>main.dart</code> ini, fungsi utama <code>main()</code> diubah menjadi asinkron dengan memanggil <code>WidgetsFlutterBinding.ensureInitialized()</code> terlebih dahulu agar komunikasi dengan plugin native dapat berjalan sebelum antarmuka dirender, lalu memuat preferensi pengaturan yang tersimpan melalui <code>await settings.load()</code> sebelum mengeksekusi <code>runApp()</code>. Objek settings yang telah dimuat tersebut kemudian didaftarkan ke dalam MultiProvider menggunakan <code>ChangeNotifierProvider.value</code> untuk menggantikan ThemeProvider lama, sehingga widget ResepKuApp dapat memantau perubahan themeMode secara reaktif melalui <code>context.watch&lt;SettingsProvider&gt;()</code> dan langsung menerapkan tema terang maupun gelap sejak bingkai pertama aplikasi tampil.
+                        </p>
+
+                        <p><strong>4. Langkah A.4 — Tampilan grid dari SettingsProvider</strong></p>
+                        <p>Di <code>home_page.dart</code>, tambahkan import <code>settings_provider.dart</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 4.png" class="report-image medium" alt="Import settings_provider.dart pada home_page.dart">
+
+                        <p>Hapus field <code>bool _isGrid = false;</code> dari <code>_HomePageState</code>. Pada awal method build, baca nilai dari provider:</p>
+                                                <img src="images/laprak9appmob/gambar 5.png" class="report-image medium" alt="Membaca settings.isGrid di awal method build">
+
+                        <p>Di actions pada AppBar, ganti hanya IconButton tampilan grid menjadi berikut. Tombol lain tetap seperti sebelumnya:</p>
+                                                <img src="images/laprak9appmob/gambar 6.png" class="report-image medium" alt="IconButton tampilan grid pada AppBar">
+
+                        <p>Dengan tombol Cari, AppBar berisi empat tombol. Di layar 360 dp, judul (logo dan teks ResepKu) tidak muat lagi, dan widget test pada Bagian D gagal dengan pesan A RenderFlex overflowed. Jika belum, bungkus teks judul dengan Flexible:</p>
+                                                <img src="images/laprak9appmob/gambar 7.png" class="report-image medium" alt="Membungkus judul ResepKu dengan Flexible">
+
+                        <p>Terakhir, di builder FutureBuilder, ganti <code>_isGrid</code> pada child RefreshIndicator menjadi <code>isGrid</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 8.png" class="report-image medium" alt="Penggantian _isGrid menjadi isGrid">
+
+                        <p>
+                            Setelah field <code>_isGrid</code> dihapus, setiap <code>_isGrid</code> yang tersisa ditandai merah dengan error Undefined name '_isGrid'. Periksa panel Problems di VS Code sampai <code>home_page.dart</code> tidak memiliki error lagi. Jika <code>home_page.dart</code> memakai Modul Praktikum 9 filter cuisine, child tersebut berada di dalam Expanded dan memakai daftar hasil filter, yang diganti tetap hanya <code>_isGrid</code>.
+                        </p>
+                        <p>
+                            Pada langkah ini, pengelolaan status tampilan grid atau daftar pada <code>home_page.dart</code> dipindahkan dari state lokal <code>_isGrid</code> di dalam <code>_HomePageState</code> ke SettingsProvider agar pilihan tata letak tersimpan secara permanen di perangkat. Di dalam metode <code>build()</code>, status tampilan dibaca secara reaktif menggunakan <code>context.watch&lt;SettingsProvider&gt;().isGrid</code>, sehingga tombol pengubah tata letak pada AppBar cukup memanggil <code>settings.setGrid(!isGrid)</code> tanpa memerlukan <code>setState()</code> untuk memperbarui tampilan <code>_buildGrid</code> maupun <code>_buildList</code>. Selain itu, teks judul ResepKu pada AppBar dibungkus menggunakan widget Flexible dengan properti <code>TextOverflow.ellipsis</code> agar antarmuka tetap responsif dan terhindar dari galat RenderFlex overflowed pada layar berukuran sempit yang menampung empat tombol aksi sekaligus.
+                        </p>
+
+                        <p><strong>5. Langkah A.5 — Halaman Pengaturan</strong></p>
+                        <p>Ganti seluruh isi <code>settings_page.dart</code>. Switch mode gelap kini memakai SettingsProvider, bukan ThemeProvider.</p>
+                                                <img src="images/laprak9appmob/gambar 9.png" class="report-image wide" alt="Kode lib/pages/settings_page.dart">
+                        <p>
+                            Pada langkah ini, halaman pengaturan pada <code>settings_page.dart</code> diperbarui sepenuhnya agar terhubung dengan SettingsProvider sebagai pengganti ThemeProvider yang telah dihapus. Melalui pemanggilan <code>context.watch&lt;SettingsProvider&gt;()</code>, halaman ini membaca status pengaturan secara reaktif dan menyajikannya ke dalam dua komponen SwitchListTile untuk mengatur mode gelap serta tampilan grid dua kolom. Selain itu, ditambahkan elemen informasi ListTile di bagian bawah untuk memberi tahu pengguna bahwa seluruh pilihan pengaturan tersebut tersimpan secara permanen di penyimpanan perangkat meskipun aplikasi ditutup.
+                        </p>
+
+                        <p><strong>6. Langkah A.6 — Mencoba pengaturan</strong></p>
+                        <ul class="dash-list">
+                            <li>Hentikan aplikasi lalu jalankan ulang (plugin baru).</li>
+                            <li>Buka Pengaturan, aktifkan Mode gelap dan Tampilan grid. Tampilan berubah seketika.</li>
+                            <li>Tutup aplikasi sepenuhnya: tekan tombol Recent apps di emulator, lalu geser ResepKu ke atas. Buka kembali dari launcher.</li>
+                            <li>Mode gelap dan grid tetap aktif. Favorit masih hilang; itu diselesaikan di Bagian B.</li>
+                        </ul>
+
+                        <h5>Checkpoint 1</h5>
+                        <div class="row g-3 justify-content-center">
+                            <div class="col-md-6 text-center">
+                                                                <img src="images/laprak9appmob/gambar 10.png" class="report-image small" alt="Checkpoint 1 Halaman Pengaturan">
+                            </div>
+                            <div class="col-md-6 text-center">
+                                                                <img src="images/laprak9appmob/gambar 11.png" class="report-image small" alt="Checkpoint 1 Halaman Utama Grid Aktif">
+                            </div>
+                        </div>
+                        <p>
+                            Pada tahap Checkpoint 1 (Langkah A.6), dilakukan pengujian untuk memverifikasi bahwa penyimpanan preferensi pengguna menggunakan SharedPreferencesAsync melalui SettingsProvider telah berjalan secara permanen di perangkat. Pengujian dilakukan dengan mengaktifkan opsi Mode gelap dan Tampilan grid pada halaman Pengaturan, kemudian menutup paksa aplikasi ResepKu dari daftar Recent apps pada emulator Android dan membukanya kembali melalui launcher. Hasil pengujian menunjukkan bahwa aplikasi langsung terbuka dalam tema gelap dengan tata letak daftar resep berbentuk grid dua kolom tanpa kembali ke pengaturan awal, yang membuktikan bahwa nilai preferensi berhasil dimuat ulang sebelum fungsi <code>runApp()</code> dijalankan.
+                        </p>
+                    </div>
+
+                    <!-- BAGIAN B -->
+                    <div class="detail-subsection">
+                        <h4>Bagian B — Favorit Tersimpan di SQLite (Versi 1)</h4>
+
+                        <p><strong>1. Langkah B.1 — Memasang sqflite dan path</strong></p>
+                                                <img src="images/laprak9appmob/gambar 12.png" class="report-image medium" alt="Terminal flutter pub add sqflite path">
+
+                        <p><strong>2. Langkah B.2 — Recipe.toJson</strong></p>
+                        <p>Seluruh resep akan disimpan sebagai teks JSON di satu kolom. Tambahkan method berikut di dalam class Recipe (<code>recipe.dart</code>), setelah factory fromJson.</p>
+                                                <img src="images/laprak9appmob/gambar 13.png" class="report-image wide" alt="Kode method toJson pada recipe.dart">
+                        <p>
+                            Pada langkah ini, ditambahkan metode <code>toJson()</code> ke dalam kelas model Recipe pada <code>recipe.dart</code> yang berfungsi sebagai kebalikan dari konstruktor factory fromJson. Metode ini mengonversi seluruh properti objek Recipe (seperti id, name, cuisine, ingredients, hingga instructions) ke dalam struktur data <code>Map&lt;String, dynamic&gt;</code> agar dapat diserialisasi menjadi string teks JSON melalui fungsi jsonEncode dan disimpan secara utuh ke dalam satu kolom pada tabel basis data SQLite.
+                        </p>
+
+                        <p><strong>3. Langkah B.3 — Model Favorite</strong></p>
+                        <p>Buat file baru dengan nama <code>favorite.dart</code>. Favorite membungkus Recipe beserta waktu resep disimpan.</p>
+                                                <img src="images/laprak9appmob/gambar 14.png" class="report-image wide" alt="Kode lib/models/favorite.dart versi 1">
+                        <p>
+                            Pada langkah ini, dibuat file baru di dalam folder models, dengan nama <code>favorite.dart</code> yang membungkus objek Recipe beserta stempel waktu penyimpanannya. Kelas ini dilengkapi metode <code>toMap()</code> untuk memetakan objek ke dalam format baris tabel SQLite, dengan menyerialisasi seluruh data resep menjadi string JSON menggunakan jsonEncode ke kolom data serta mengubah waktu menjadi bilangan bulat millisecondsSinceEpoch untuk kolom saved_at karena SQLite tidak memiliki tipe data tanggal bawaan. Sebaliknya, konstruktor factory <code>Favorite.fromMap()</code> digunakan untuk membaca kembali baris data dari SQLite dan merekonstruksinya menjadi objek Favorite yang utuh.
+                        </p>
+
+                        <p><strong>4. Langkah B.4 — FavoriteDatabase versi 1</strong></p>
+                        <p>Buat folder baru di dalam lib dengan nama data, lalu buat file baru di dalam folder data dengan nama <code>favorite_database.dart</code>.</p>
+                                                <img src="images/laprak9appmob/gambar 15.png" class="report-image wide" alt="Kode lib/data/favorite_database.dart versi 1">
+                        <p>
+                            Pada langkah ini, dibuat folder baru di dalam lib dengan nama data, lalu di dalam folder data, dibuat file baru dengan nama <code>favorite_database.dart</code> yang berisi antarmuka kontrak FavoriteStore dan kelas implementasinya FavoriteDatabase menggunakan pustaka sqflite. Pemisahan antara kontrak FavoriteStore dan implementasi SQLite bertujuan agar lapisan state management tidak bergantung secara langsung pada mesin basis data, sehingga memudahkan pengujian maupun penggantian media penyimpanan di masa mendatang. Kelas FavoriteDatabase mengelola pembuatan berkas basis data resepku.db beserta tabel favorites pada metode <code>_onCreate</code>, serta menyediakan operasi dasar basis data yakni membaca seluruh baris terurut dari yang terbaru, menyimpan atau mengganti data jika terjadi duplikasi kunci utama, serta menghapus data berdasarkan id.
+                        </p>
+
+                        <p><strong>5. Langkah B.5 — FavoriteProvider memakai database</strong></p>
+                        <p>Ganti seluruh isi <code>lib/providers/favorite_provider.dart</code>.</p>
+                                                <img src="images/laprak9appmob/gambar 16.png" class="report-image wide" alt="Kode lib/providers/favorite_provider.dart">
+                        <p>
+                            Pada langkah ini, kelas FavoriteProvider pada <code>favorite_provider.dart</code> diperbarui agar menerima objek kontrak FavoriteStore melalui konstruktornya dan mengelola daftar objek Favorite di dalam memori. Metode <code>load()</code> ditambahkan untuk memuat seluruh data favorit tersimpan dari basis data ke memori saat aplikasi pertama kali dijalankan. Sementara itu, pada metode <code>toggle()</code>, perubahan status favorit diterapkan secara optimis dengan memperbarui daftar di memori dan memanggil <code>notifyListeners()</code> terlebih dahulu agar antarmuka pengguna langsung merespons tanpa jeda, sebelum operasi penghapusan atau penambahan data baru beserta waktu penyimpanan dieksekusi ke basis data SQLite.
+                        </p>
+
+                        <p>items kini berisi Favorite, bukan Recipe. Di <code>lib/pages/favorite_page.dart</code>, ganti return ListView(...) di dalam builder Consumer menjadi:</p>
+                                                <img src="images/laprak9appmob/gambar 17.png" class="report-image wide" alt="Pembaruan ListView pada favorite_page.dart">
+
+                        <p>Bagian yang diubah ditandai komentar; baris lain tetap seperti kode Latihan 2 Modul 7:</p>
+                                                <img src="images/laprak9appmob/gambar 18.png" class="report-image wide" alt="ListView.separated dengan Dismissible">
+
+                        <p><strong>6. Langkah B.6 — Memuat favorit di main</strong></p>
+                        <p>Di <code>lib/main.dart</code>, tambahkan import berikut.</p>
+                                                <img src="images/laprak9appmob/gambar 19.png" class="report-image medium" alt="Import favorite_database.dart pada main.dart">
+
+                        <p>Ganti baris <code>await settings.load();</code> menjadi:</p>
+                                                <img src="images/laprak9appmob/gambar 20.png" class="report-image medium" alt="Future.wait di main.dart">
+
+                        <p>Lalu ganti baris <code>ChangeNotifierProvider(create: (context) =&gt; FavoriteProvider()),</code> menjadi:</p>
+                                                <img src="images/laprak9appmob/gambar 21.png" class="report-image medium" alt="ChangeNotifierProvider.value di main.dart">
+                        <p>
+                            Pada langkah ini, dilakukan penyesuaian pada <code>main.dart</code> agar instansiasi FavoriteProvider disuntikkan dengan implementasi basis data <code>FavoriteDatabase()</code>. Proses pemuatan data pengaturan dan daftar resep favorit dari SQLite dijalankan secara paralel sebelum <code>runApp()</code> menggunakan <code>Future.wait(...)</code> agar seluruh data tersimpan sudah siap di memori saat aplikasi pertama kali ditampilkan, lalu keduanya diteruskan ke pohon widget melalui <code>ChangeNotifierProvider.value</code>.
+                        </p>
+
+                        <p><strong>7. Langkah B.7 — Mencoba favorit tersimpan</strong></p>
+                        <ul class="dash-list">
+                            <li>Hentikan aplikasi lalu jalankan ulang (plugin baru).</li>
+                            <li>Tandai tiga resep sebagai favorit. Badge menampilkan 3.</li>
+                            <li>Tutup aplikasi sepenuhnya dari Recent apps, lalu buka kembali. Ketiga resep tetap bertanda favorit dan badge tetap 3.</li>
+                            <li>Buka halaman Favorit dan hapus satu resep. Tutup dan buka lagi aplikasi: tinggal dua favorit.</li>
+                        </ul>
+
+                        <h5>Checkpoint 2</h5>
+                        <div class="row g-3 justify-content-center">
+                            <div class="col-md-6 text-center">
+                                                                <img src="images/laprak9appmob/gambar 22.png" class="report-image small" alt="Checkpoint 2 Halaman Utama 3 Favorit">
+                            </div>
+                            <div class="col-md-6 text-center">
+                                                                <img src="images/laprak9appmob/gambar 23.png" class="report-image small" alt="Checkpoint 2 Favorit Setelah Hapus 1">
+                            </div>
+                            <div class="col-md-6 text-center">
+                                                                <img src="images/laprak9appmob/gambar 24.png" class="report-image small" alt="Checkpoint 2 Halaman Utama 2 Favorit">
+                            </div>
+                            <div class="col-md-6 text-center">
+                                                                <img src="images/laprak9appmob/gambar 25.png" class="report-image small" alt="Checkpoint 2 Halaman Favorit 2 Resep">
+                            </div>
+                        </div>
+                        <p>
+                            Pada tahap Checkpoint 2, dilakukan pengujian fungsionalitas penyimpanan basis data SQLite untuk memastikan operasi Create, Read, dan Delete berjalan secara persisten pada perangkat. Pengujian diawali dengan menandai tiga resep sebagai favorit pada halaman utama, menutup paksa aplikasi ResepKu melalui daftar Recent apps, dan membukanya kembali dari launcher emulator untuk memastikan ketiga resep beserta badge angka tiga pada ikon hati tetap terjaga. Selanjutnya, dilakukan penghapusan satu resep (Classic Margherita Pizza) pada halaman Favorit yang diikuti dengan penutupan dan pembukaan ulang aplikasi, sehingga terbukti bahwa perubahan penghapusan telah tercatat ke dalam tabel favorites di SQLite dan hanya menyisakan dua resep favorit (Chocolate Chip Cookies dan Vegetarian Stir-Fry) beserta badge angka dua pada halaman Home.
+                        </p>
+                    </div>
+
+                    <!-- BAGIAN C -->
+                    <div class="detail-subsection">
+                        <h4>Bagian C — Catatan Pribadi dan Migrasi ke Versi 2</h4>
+
+                        <p><strong>1. Langkah C.1 — Favorite dengan catatan</strong></p>
+                        <p>Ganti seluruh isi <code>favorite.dart</code>. Tambahannya: field note, copyWith, dan kolom note pada toMap/fromMap.</p>
+                                                <img src="images/laprak9appmob/gambar 26.png" class="report-image wide" alt="Kode lib/models/favorite.dart versi 2 dengan note">
+                        <p>
+                            Pada langkah ini, <code>favorite.dart</code> diperbarui dengan menambahkan properti String note untuk menyimpan catatan pribadi pengguna pada setiap resep favorit. Karena kelas Favorite bersifat immutable, ditambahkan metode <code>copyWith()</code> untuk menghasilkan salinan objek baru saat catatan diperbarui tanpa mengubah objek aslinya. Selain itu, metode <code>toMap()</code> dan <code>fromMap()</code> disesuaikan untuk memetakan kolom note ke tabel SQLite dengan perlindungan null safety agar data lama maupun data dengan catatan kosong tetap terbaca dengan aman.
+                        </p>
+
+                        <p><strong>2. Langkah C.2 — FavoriteDatabase versi 2</strong></p>
+                        <p>Lakukan lima perubahan pada <code>favorite_database.dart</code>.</p>
+
+                        <p>Ubah komentar kontrak menjadi (Create, Read, Update, Delete), lalu tambahkan baris berikut di dalam FavoriteStore:</p>
+                                                <img src="images/laprak9appmob/gambar 27.png" class="report-image medium" alt="Penambahan updateNote pada FavoriteStore">
+
+                        <p>Naikkan versi:</p>
+                                                <img src="images/laprak9appmob/gambar 28.png" class="report-image medium" alt="Menaikkan _version menjadi 2">
+
+                        <p>Tambahkan onUpgrade pada OpenDatabaseOptions di <code>_open()</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 29.png" class="report-image medium" alt="onUpgrade pada OpenDatabaseOptions">
+
+                        <p>Tambahkan kolom note pada CREATE TABLE di <code>_onCreate</code>, setelah baris data, agar instalasi baru langsung mendapat struktur terbaru:</p>
+                                                <img src="images/laprak9appmob/gambar 30.png" class="report-image medium" alt="Kolom note pada CREATE TABLE _onCreate">
+
+                        <p>Tambahkan dua method berikut, <code>_onUpgrade</code> setelah <code>_onCreate</code> dan <code>updateNote</code> sebelum <code>delete</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 31.png" class="report-image wide" alt="_onUpgrade dan updateNote FavoriteDatabase">
+                        <p>
+                            Pada langkah ini, <code>favorite_database.dart</code> ditingkatkan ke basis data versi 2 dengan menambahkan kontrak dan implementasi metode updateNote untuk memperbarui kolom note pada baris resep favorit tertentu menggunakan perintah <code>db.update</code>. Skema tabel pada metode <code>_onCreate</code> diperbarui agar instalasi baru langsung memiliki kolom <code>note TEXT NOT NULL DEFAULT ''</code>, sementara bagi pengguna yang sudah memiliki berkas basis data versi 1, mekanisme migrasi ditangani melalui metode <code>_onUpgrade</code> yang menjalankan kueri <code>ALTER TABLE ... ADD COLUMN note TEXT NOT NULL DEFAULT ''</code> ketika terdeteksi <code>oldVersion &lt; 2</code> sehingga data favorit lama tetap aman tanpa terhapus.
+                        </p>
+
+                        <p><strong>3. Langkah C.3 — updateNote di FavoriteProvider</strong></p>
+                        <p>Tambahkan method berikut di akhir class FavoriteProvider:</p>
+                                                <img src="images/laprak9appmob/gambar 32.png" class="report-image wide" alt="Kode updateNote di FavoriteProvider">
+                        <p>
+                            Pada langkah ini, ditambahkan metode updateNote pada kelas FavoriteProvider di <code>favorite_provider.dart</code> untuk mengelola pembaruan catatan pribadi resep favorit. Metode ini mencari indeks item favorit berdasarkan id resep, mengganti elemen pada daftar di memori dengan salinan baru menggunakan <code>copyWith(note: note)</code>, memanggil <code>notifyListeners()</code> agar antarmuka pengguna langsung terbarui secara instan, lalu menyimpan perubahan catatan tersebut secara persisten ke basis data melalui <code>_store.updateNote(id, note)</code>.
+                        </p>
+
+                        <p><strong>4. Langkah C.4 — Halaman Favorit dengan catatan</strong></p>
+                        <p>Ganti seluruh isi <code>lib/pages/favorite_page.dart</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 33.png" class="report-image wide" alt="Kode lengkap favorite_page.dart dengan dialog catatan">
+
+                        <p>Kode di atas memakai ListView biasa. Agar thumbnail dan geser untuk menghapus dari Latihan 2 Modul 7 tidak hilang, tetap ganti seluruh isi file dengan kode di atas, lalu lakukan dua perubahan berikut.</p>
+                        <p>Tambahkan import:</p>
+                                                <img src="images/laprak9appmob/gambar 34.png" class="report-image medium" alt="Import recipe_image.dart pada favorite_page.dart">
+
+                        <p>Ganti blok return ListView(...) di dalam builder Consumer menjadi:</p>
+                                                <img src="images/laprak9appmob/gambar 35.png" class="report-image wide" alt="ListView.separated dengan thumbnail dan edit note">
+                        <p>
+                            Pada langkah ini, antarmuka <code>favorite_page.dart</code> diperbarui agar mendukung penambahan dan pengeditan catatan pribadi pada setiap resep favorit tanpa menghilangkan fitur thumbnail gambar dan gestur geser. Setiap baris daftar kini menampilkan isi catatan pada bagian subtitle, mendukung navigasi langsung ke DetailPage saat diketuk karena objek Recipe utuh telah tersimpan di basis data, serta menyediakan tombol ikon <code>edit_note</code> yang memunculkan dialog <code>_NoteDialog</code> berbasis StatefulWidget untuk mengelola siklus hidup TextEditingController secara mandiri sebelum menyimpan perubahan melalui updateNote dengan pengecekan <code>context.mounted</code>.
+                        </p>
+
+                        <p><strong>5. Langkah C.5 — Mencoba migrasi</strong></p>
+                        <ul class="dash-list">
+                            <li>JANGAN uninstall aplikasi. Hentikan aplikasi lalu jalankan ulang agar database dibuka dengan versi 2.</li>
+                            <li>Buka halaman Favorit. Favorit dari Bagian B masih ada dengan subtitle "Belum ada catatan". Artinya onUpgrade berhasil menambah kolom tanpa menghapus data.</li>
+                            <li>Tekan ikon catatan, tulis "Kurangi garam", lalu Simpan. Tutup dan buka lagi aplikasi: catatan tetap ada.</li>
+                        </ul>
+
+                        <h5>Checkpoint 3</h5>
+                        <div class="row g-3 justify-content-center">
+                            <div class="col-md-4 text-center">
+                                                                <img src="images/laprak9appmob/gambar 36.png" class="report-image small" alt="Checkpoint 3 Halaman Favorit Sebelum Migrasi">
+                            </div>
+                            <div class="col-md-4 text-center">
+                                                                <img src="images/laprak9appmob/gambar 37.png" class="report-image small" alt="Checkpoint 3 Halaman Favorit Setelah Migrasi">
+                            </div>
+                            <div class="col-md-4 text-center">
+                                                                <img src="images/laprak9appmob/gambar 38.png" class="report-image small" alt="Checkpoint 3 Favorit Setelah Menambah Catatan">
+                            </div>
+                        </div>
+                        <p>
+                            Pada tahap Checkpoint 3, dilakukan pengujian migrasi skema basis data SQLite dari versi 1 ke versi 2 secara langsung tanpa menghapus instalasi aplikasi yang sudah berjalan pada perangkat emulator. Saat aplikasi dijalankan kembali, metode <code>_onUpgrade</code> mendeteksi perubahan versi dan mengeksekusi perintah <code>ALTER TABLE</code> untuk menambahkan kolom note, sehingga dua resep favorit lama dari Bagian B tetap terjaga utuh dengan keterangan awal Belum ada catatan. Selanjutnya, penambahan catatan pribadi 'Kurangi garam' melalui dialog catatan pada resep Chocolate Chip Cookies berhasil diperbarui ke dalam basis data dan tetap tampil secara persisten setelah aplikasi ditutup sepenuhnya melalui Recent apps dan dibuka kembali dari launcher.
+                        </p>
+                    </div>
+
+                    <!-- BAGIAN D -->
+                    <div class="detail-subsection">
+                        <h4>Bagian D — Pengujian</h4>
+
+                        <p><strong>1. Langkah D.1 — Package untuk pengujian</strong></p>
+                                                <img src="images/laprak9appmob/gambar 39.png" class="report-image medium" alt="Perintah flutter pub add dev sqflite_common_ffi">
+                                                <img src="images/laprak9appmob/gambar 40.png" class="report-image medium" alt="Output terminal pemasangan package pengujian">
+                        <p>
+                            Pada langkah ini, dilakukan pemasangan dua paket pendukung pengujian ke dalam bagian <code>dev_dependencies</code> pada <code>pubspec.yaml</code> menggunakan perintah <code>flutter pub add dev:sqflite_common_ffi dev:shared_preferences_platform_interface</code>. Paket <code>sqflite_common_ffi</code> digunakan agar kueri dan migrasi basis data SQLite dapat dijalankan serta diuji secara cepat di lingkungan komputer desktop melalui <code>flutter test</code> tanpa membutuhkan emulator perangkat keras, sedangkan <code>shared_preferences_platform_interface</code> diperlukan untuk menyediakan tiruan penyimpanan pasangan kunci nilai saat menguji SettingsProvider.
+                        </p>
+
+                        <p><strong>2. Langkah D.2 — MemoryFavoriteStore</strong></p>
+                        <p>Buat file baru dengan nama <code>fakes.dart</code>.</p>
+                                                <img src="images/laprak9appmob/gambar 41.png" class="report-image wide" alt="Kode test/fakes.dart MemoryFavoriteStore">
+                        <p>
+                            Pada langkah ini, dibuat file baru di folder test dengan nama <code>fakes.dart</code> yang berisi implementasi tiruan dari kontrak penyimpanan FavoriteStore bernama MemoryFavoriteStore serta fungsi pembantu <code>sampleFavorite()</code>. Kelas MemoryFavoriteStore menyimpan daftar objek Favorite di dalam memori dan meniru seluruh perilaku dasar SQLite pada FavoriteDatabase, mulai dari pengurutan berdasarkan savedAt menurun, penggantian entri duplikat, pembaruan catatan, hingga penghapusan, sehingga widget test dapat berjalan secara cepat dan terisolasi tanpa memerlukan akses ke basis data SQLite asli.
+                        </p>
+
+                        <p><strong>3. Langkah D.3 — Memperbaiki widget test</strong></p>
+                        <p>Di <code>test/widget_test.dart</code>, hapus baris import <code>package:resepku/providers/theme_provider.dart</code> karena file tersebut sudah dihapus pada Langkah A.3. Lalu tambahkan import berikut:</p>
+                                                <img src="images/laprak9appmob/gambar 42.png" class="report-image medium" alt="Import pada test/widget_test.dart">
+
+                        <p>Ganti fungsi <code>buildApp</code> menjadi:</p>
+                                                <img src="images/laprak9appmob/gambar 43.png" class="report-image wide" alt="Fungsi buildApp pada widget_test.dart">
+
+                        <p>Tambahkan <code>setUp</code> di awal <code>main()</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 44.png" class="report-image medium" alt="setUp pada widget_test.dart">
+
+                        <p>Tambahkan dua test berikut di akhir <code>main()</code>, sebelum kurung kurawal penutup:</p>
+                                                <img src="images/laprak9appmob/gambar 45.png" class="report-image wide" alt="Dua testWidgets tambahan widget_test.dart">
+                        <p>
+                            Pada langkah ini, dibuat file <code>widget_test.dart</code> yang menggantikan ketergantungan pada basis data SQLite dan penyimpanan perangkat asli menggunakan tiruan memori MemoryFavoriteStore serta InMemorySharedPreferencesAsync. Setiap skenario uji diawali blok setUp untuk memastikan kondisi penyimpanan awal bersih, kemudian menguji dua perilaku utama, yaitu pembacaan preferensi tampilan grid saat aplikasi pertama kali dimuat, serta pemuatan data resep favorit beserta catatan pribadinya dari penyimpanan ke antarmuka badge dan halaman Favorit.
+                        </p>
+
+                        <p><strong>4. Langkah D.4 — Unit test SettingsProvider dan FavoriteDatabase</strong></p>
+                        <p>Buat dua file baru pada folder test dengan nama <code>settings_provider_test.dart</code> dan <code>favorite_database_test.dart</code>.</p>
+                        <p><code>settings_provider_test.dart</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 46.png" class="report-image wide" alt="Kode test/settings_provider_test.dart">
+
+                        <p><code>favorite_database_test.dart</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 47.png" class="report-image wide" alt="Kode test/favorite_database_test.dart">
+
+                        <p>Jalankan semua test:</p>
+                        <p><code>flutter test</code> &rarr; <code>00:19 +14: All tests passed!</code></p>
+                        <p>
+                            Pada langkah ini, dibuat dua file baru pada folder test, yaitu <code>settings_provider_test.dart</code> dan <code>favorite_database_test.dart</code>, untuk menguji lapisan penyimpanan data secara terisolasi tanpa memerlukan perangkat emulator. File <code>settings_provider_test.dart</code> memanfaatkan InMemorySharedPreferencesAsync untuk memverifikasi nilai bawaan saat pertama kali aplikasi dibuka, persistensi data saat objek SettingsProvider dibuat ulang, pembacaan data awal, serta notifikasi ChangeNotifier. Sementara itu, file <code>favorite_database_test.dart</code> menggunakan sqflite_common_ffi dengan inMemoryDatabasePath untuk menguji operasi CRUD SQLite, keutuhan serialisasi JSON resep, penggantian baris duplikat, hingga skenario migrasi skema basis data dari versi 1 ke versi 2 tanpa kehilangan data lama.
+                        </p>
+
+                        <p><strong>5. Langkah D.5 — Menguji aplikasi</strong></p>
+                        <div class="table-responsive">
+                            <table class="table table-dark table-bordered table-custom">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 6%;">No</th>
+                                        <th style="width: 38%;">Skenario</th>
+                                        <th style="width: 46%;">Hasil yang diharapkan</th>
+                                        <th style="width: 10%;">Sesuai?</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-center">1</td>
+                                        <td>Aktifkan mode gelap, tutup dan buka aplikasi</td>
+                                        <td>Aplikasi langsung tampil gelap, tanpa berkedip terang</td>
+                                        <td class="text-center text-success fw-bold">✓</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">2</td>
+                                        <td>Tekan tombol grid di AppBar, tutup dan buka aplikasi</td>
+                                        <td>Tampilan grid tetap aktif</td>
+                                        <td class="text-center text-success fw-bold">✓</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">3</td>
+                                        <td>Tandai dua resep, tutup dan buka aplikasi</td>
+                                        <td>Ikon hati dan badge tetap</td>
+                                        <td class="text-center text-success fw-bold">✓</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">4</td>
+                                        <td>Tulis catatan pada satu favorit, tutup dan buka aplikasi</td>
+                                        <td>Catatan tetap ada</td>
+                                        <td class="text-center text-success fw-bold">✓</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">5</td>
+                                        <td>Buka detail resep dari halaman Favorit</td>
+                                        <td>Bahan dan langkah memasak tampil lengkap</td>
+                                        <td class="text-center text-success fw-bold">✓</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">6</td>
+                                        <td>Hapus favorit dari halaman Detail</td>
+                                        <td>Hilang juga dari halaman Favorit dan badge berkurang</td>
+                                        <td class="text-center text-success fw-bold">✓</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-center">7</td>
+                                        <td>Mode pesawat, lalu buka halaman Favorit</td>
+                                        <td>Favorit tetap tampil (data lokal, tidak butuh internet)</td>
+                                        <td class="text-center text-success fw-bold">✓</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>
+                            Pada langkah ini, dilakukan pengujian fungsional secara menyeluruh langsung pada emulator Android untuk memastikan seluruh mekanisme penyimpanan lokal bekerja dengan baik dalam kondisi nyata. Hasil pengujian menunjukkan bahwa ketujuh skenario berjalan sesuai harapan, preferensi tema gelap dan tata letak grid dimuat secara instan tanpa kedipan antarmuka saat aplikasi dibuka ulang, data daftar favorit beserta catatan pribadi tetap persisten di SQLite, sinkronisasi penghapusan favorit dari halaman Detail langsung memperbarui daftar Favorit dan badge penghitung, serta seluruh data resep favorit tetap dapat diakses secara luring ketika perangkat berada dalam mode pesawat.
+                        </p>
+
+                        <h5>Pertanyaan Analisis</h5>
+                        <p><strong>1. Pengaturan disimpan dengan SharedPreferencesAsync, sedangkan favorit dengan SQLite. Jelaskan alasan pemilihan masing-masing.</strong></p>
+                        <p>
+                            SharedPreferencesAsync dipilih untuk menyimpan preferensi pengaturan karena data tersebut hanya berupa pasangan key value berukuran sangat kecil dengan struktur sederhana yang tidak membutuhkan relasi maupun kueri kompleks, sehingga proses pembacaan saat aplikasi dibuka berlangsung cepat dan ringan. Sebaliknya, daftar resep favorit disimpan menggunakan basis data relasional SQLite karena setiap item favorit menyimpan objek resep yang kompleks beserta bahan, langkah memasak, waktu penyimpanan, dan catatan pribadi, sehingga memerlukan struktur tabel yang terorganisir, kemampuan pengurutan berdasarkan waktu, pembaruan parsial, serta dukungan migrasi skema data ketika struktur aplikasi berkembang.
+                        </p>
+
+                        <p><strong>2. Di SettingsProvider.setGrid, notifyListeners dipanggil sebelum await setBool. Apa kelebihan urutan ini, dan apa risikonya jika penulisan ke penyimpanan gagal?</strong></p>
+                        <p>
+                            Pemanggilan <code>notifyListeners()</code> sebelum <code>await setBool()</code> menerapkan pendekatan optimistic UI update yang memberikan kelebihan berupa respons antarmuka yang terasa instan tanpa jeda bagi pengguna, karena tampilan langsung berubah dari list ke grid segera setelah tombol ditekan tanpa menunggu operasi penulisan I/O ke disk selesai. Namun, risiko dari urutan ini adalah terjadinya ketidakkonsistenan antara tampilan layar dan kondisi penyimpanan persisten apabila operasi penulisan <code>await setBool()</code> di belakang layar mengalami kegagalan, pengguna melihat tampilan seolah sudah berubah, padahal perubahan tersebut tidak tersimpan sehingga akan kembali ke pengaturan lama saat aplikasi ditutup dan dibuka ulang.
+                        </p>
+
+                        <p><strong>3. Pada Bagian C, apa yang terjadi jika kolom note hanya ditambahkan di onCreate tanpa menaikkan _version? Mengapa tidak cukup meminta pengguna meng-uninstall aplikasi?</strong></p>
+                        <p>
+                            Jika kolom note hanya ditambahkan pada metode onCreate tanpa menaikkan nilai <code>_version</code> dari 1 ke 2, perangkat yang sudah memasang aplikasi versi sebelumnya tidak akan pernah mengeksekusi onCreate maupun onUpgrade karena SQLite mendeteksi berkas basis data sudah ada dengan nomor versi yang sama, sehingga saat pengguna mencoba menyimpan catatan akan muncul galat <code>DatabaseException: no such column: note</code>. Meminta pengguna melakukan uninstall dan instal ulang bukanlah solusi yang layak pada aplikasi nyata karena tindakan tersebut akan menghapus seluruh data lokal pengguna yang sudah tersimpan sebelumnya, merusak pengalaman pengguna, dan bertentangan dengan prinsip pembaruan perangkat lunak yang menjaga integritas data lama melalui migrasi skema.
+                        </p>
+
+                        <p><strong>4. FavoriteProvider menerima FavoriteStore, bukan FavoriteDatabase secara langsung. Jelaskan keuntungannya dengan mengacu pada widget test di Langkah D.3.</strong></p>
+                        <p>
+                            Dengan menerapkan prinsip dependency inversion melalui antarmuka abstrak FavoriteStore, FavoriteProvider tidak terikat secara kaku pada implementasi basis data SQLite asli. Keuntungannya terlihat jelas pada widget test di Langkah D.3, di mana kita dapat menyuntikkan implementasi tiruan di memori melalui fungsi buildApp tanpa memerlukan lingkungan emulator Android, akses sistem berkas perangkat, ataupun inisialisasi FFI SQLite, sehingga pengujian berjalan jauh lebih cepat, deterministik, dan terisolasi dari sisa data pengujian lain.
+                        </p>
+
+                        <p><strong>5. Skenario 7 tetap berjalan dalam mode pesawat. Bagian aplikasi mana yang tetap berfungsi tanpa internet, dan bagian mana yang tidak? Mengapa?</strong></p>
+                        <p>
+                            Saat perangkat berada dalam mode pesawat, bagian aplikasi yang tetap berfungsi normal adalah halaman Favorit Saya dan pengaturan tema/tata letak, karena seluruh data resep utuh telah tersimpan secara lokal di basis data SQLite dan SharedPreferences pada penyimpanan internal perangkat. Sebaliknya, bagian aplikasi yang tidak dapat berfungsi adalah pemuatan daftar resep baru maupun fitur pencarian resep pada halaman beranda serta pengunduhan gambar resep baru dari jaringan, karena operasi tersebut bergantung pada permintaan HTTP ke server eksternal yang membutuhkan koneksi internet aktif.
+                        </p>
+                    </div>
+
+                    <!-- BAGIAN LATIHAN -->
+                    <div class="detail-subsection">
+                        <h4>Latihan Mandiri &amp; Bonus</h4>
+
+                        <h5>1. Latihan 1 (wajib) — Urutan favorit yang tersimpan</h5>
+                        <p>Tambahkan pilihan urutan pada halaman Favorit: "Terbaru disimpan" atau "Nama A-Z". Pilihan tetap diingat setelah aplikasi ditutup.</p>
+                        <ul class="dash-list">
+                            <li>Buat enum <code>FavoriteSort { newest, name }</code>, dan tambahkan field, getter, setter, serta key <code>favorite_sort</code> di SettingsProvider.</li>
+                            <li>Simpan enum sebagai String dengan <code>setString(key, value.name)</code>. Saat load, ubah kembali dengan <code>FavoriteSort.values.asNameMap()[name] ?? FavoriteSort.newest</code>.</li>
+                            <li>Tambahkan <code>PopupMenuButton&lt;FavoriteSort&gt;</code> di AppBar halaman Favorit. Urutkan salinan list (<code>[...favorite.items]</code>), bukan list milik provider.</li>
+                        </ul>
+
+                        <p>Perbarui <code>settings_provider.dart</code>.</p>
+                        <p>Tambahkan enum FavoriteSort, kunci <code>keyFavoriteSort = 'favorite_sort'</code>, field <code>_favoriteSort</code>, getter <code>favoriteSort</code>, pemuatan di <code>load()</code>, serta setter <code>setFavoriteSort()</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 48.png" class="report-image wide" alt="Kode settings_provider.dart dengan FavoriteSort">
+
+                        <p>Perbarui <code>favorite_page.dart</code>.</p>
+                        <p>Tambahkan <code>PopupMenuButton&lt;FavoriteSort&gt;</code> pada AppBar dengan pilihan "Terbaru disimpan" dan "Nama A-Z", lalu urutkan salinan list (<code>[...favorite.items]</code>) sesuai pilihan yang aktif di SettingsProvider:</p>
+                                                <img src="images/laprak9appmob/gambar 49.png" class="report-image wide" alt="Kode favorite_page.dart PopupMenuButton">
+
+                        <p><strong>Output:</strong></p>
+                                                <img src="images/laprak9appmob/gambar 50.png" class="report-image small" alt="Output Latihan 1 Halaman Favorit dengan Menu Urutkan">
+                        <p>
+                            Pada Latihan 1, ditambahkan fitur pengurutan daftar resep favorit berdasarkan waktu penyimpanan terbaru dan urutan abjad judul resep yang bersifat persisten. Pada SettingsProvider, nilai enum FavoriteSort disimpan ke SharedPreferencesAsync dalam bentuk String menggunakan <code>value.name</code> dengan kunci <code>favorite_sort</code>, lalu dipulihkan kembali saat aplikasi dimulai menggunakan <code>FavoriteSort.values.asNameMap()[sortName] ?? FavoriteSort.newest</code>. Sementara itu, pada halaman FavoritePage, ditambahkan PopupMenuButton di AppBar untuk mengganti mode pengurutan dan mengurutkan salinan daftar (<code>[...favorite.items]</code>) tanpa memutasi state internal FavoriteProvider secara langsung.
+                        </p>
+
+                        <h5>2. Latihan 2 (wajib) — Hapus semua favorit</h5>
+                        <p>Tambahkan ListTile "Hapus semua favorit" di halaman Pengaturan yang menampilkan jumlah favorit tersimpan.</p>
+                        <ul class="dash-list">
+                            <li>Tambahkan <code>deleteAll()</code> pada FavoriteStore, FavoriteDatabase (<code>db.delete</code> tanpa where), dan MemoryFavoriteStore, serta <code>clear()</code> pada FavoriteProvider.</li>
+                            <li>Tampilkan AlertDialog konfirmasi sebelum menghapus, lalu SnackBar setelah selesai. Periksa <code>context.mounted</code> setelah setiap await.</li>
+                        </ul>
+
+                        <p>Tambahkan <code>deleteAll()</code> di <code>lib/data/favorite_database.dart</code>.</p>
+                        <p>Tambahkan kontrak <code>Future&lt;void&gt; deleteAll();</code> pada kelas abstrak FavoriteStore dan implementasinya pada FavoriteDatabase menggunakan <code>db.delete(_table)</code> tanpa klausa where:</p>
+                                                <img src="images/laprak9appmob/gambar 51.png" class="report-image medium" alt="Kode deleteAll pada favorite_database.dart">
+
+                        <p>Tambahkan <code>deleteAll()</code> di <code>test/fakes.dart</code>.</p>
+                        <p>Agar MemoryFavoriteStore tetap memenuhi kontrak FavoriteStore dan flutter test tidak error saat dikompilasi, tambahkan metode berikut di dalam class MemoryFavoriteStore:</p>
+                                                <img src="images/laprak9appmob/gambar 52.png" class="report-image medium" alt="Kode deleteAll pada test/fakes.dart">
+
+                        <p>Tambahkan <code>clear()</code> di <code>lib/providers/favorite_provider.dart</code>.</p>
+                        <p>Tambahkan metode <code>clear()</code> pada FavoriteProvider untuk menghapus data di penyimpanan, mengosongkan daftar di memori (<code>_items.clear()</code>), lalu memberi tahu UI melalui <code>notifyListeners()</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 53.png" class="report-image medium" alt="Kode clear pada favorite_provider.dart">
+
+                        <p>Tambahkan ListTile &amp; Konfirmasi di <code>lib/pages/settings_page.dart</code>.</p>
+                        <p>Perbarui <code>lib/pages/settings_page.dart</code> dengan mengimpor FavoriteProvider, menambahkan ListTile "Hapus semua favorit" yang menampilkan jumlah favorit tersimpan, serta menampilkan AlertDialog konfirmasi dan SnackBar dengan pengecekan <code>context.mounted</code> setelah setiap await:</p>
+                                                <img src="images/laprak9appmob/gambar 54.png" class="report-image wide" alt="Kode settings_page.dart Hapus semua favorit">
+
+                        <p><strong>Output:</strong></p>
+                        <div class="row g-3 justify-content-center">
+                            <div class="col-md-4 text-center">
+                                                                <img src="images/laprak9appmob/gambar 55.png" class="report-image small" alt="Output Latihan 2 Dialog Konfirmasi Hapus Semua">
+                            </div>
+                            <div class="col-md-4 text-center">
+                                                                <img src="images/laprak9appmob/gambar 56.png" class="report-image small" alt="Output Latihan 2 SnackBar Semua Favorit Dihapus">
+                            </div>
+                            <div class="col-md-4 text-center">
+                                                                <img src="images/laprak9appmob/gambar 57.png" class="report-image small" alt="Output Latihan 2 Halaman Favorit Kosong">
+                            </div>
+                        </div>
+                        <p>
+                            Pada Latihan 2, ditambahkan fitur penghapusan seluruh data favorit secara sekaligus melalui halaman Pengaturan. Kontrak <code>deleteAll()</code> ditambahkan pada antarmuka FavoriteStore dan diimplementasikan pada FavoriteDatabase menggunakan perintah <code>db.delete(_table)</code> tanpa klausa where, pada MemoryFavoriteStore menggunakan <code>_rows.clear()</code>, serta dihubungkan ke metode <code>clear()</code> pada FavoriteProvider untuk memperbarui state antarmuka. Pada SettingsPage, opsi Hapus semua favorit menampilkan jumlah resep yang tersimpan, memunculkan AlertDialog konfirmasi sebelum penghapusan dijalankan, memeriksa <code>context.mounted</code> setelah setiap operasi await untuk mencegah akses konteks yang sudah tidak aktif, serta menampilkan umpan balik SnackBar setelah data berhasil dikosongkan.
+                        </p>
+
+                        <h5>3. Latihan 3 (bonus) — Migrasi ke versi 3</h5>
+                        <p>Tambahkan kolom <code>cooked_count</code> (berapa kali resep sudah dimasak) dan tombol 'Sudah dimasak' di halaman Favorit.</p>
+                        <ul class="dash-list">
+                            <li>Naikkan <code>_version</code> menjadi 3. Di <code>onUpgrade</code> tambahkan <code>if (oldVersion &lt; 3)</code> yang menjalankan <code>ALTER TABLE ... ADD COLUMN cooked_count INTEGER NOT NULL DEFAULT 0</code>. Perbarui juga <code>onCreate</code>.</li>
+                            <li>Tambahkan <code>incrementCooked(int id)</code> yang memakai <code>db.rawUpdate('UPDATE favorites SET cooked_count = cooked_count + 1 WHERE id = ?', [id])</code>.</li>
+                            <li>Uji migrasi: jalankan tanpa uninstall. Favorit lama harus tampil dengan "Dimasak 0 kali". Tambahkan unit test untuk <code>incrementCooked</code>.</li>
+                        </ul>
+
+                        <p>Perbarui <code>lib/models/favorite.dart</code>.</p>
+                        <p>Tambahkan properti <code>cookedCount</code> (nilai bawaan 0) beserta pembaruan pada <code>copyWith</code>, <code>toMap</code>, dan <code>fromMap</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 58.png" class="report-image wide" alt="Kode favorite.dart versi 3 dengan cookedCount">
+
+                        <p>Perbarui <code>lib/data/favorite_database.dart</code>.</p>
+                        <p>Naikkan <code>_version</code> menjadi 3, perbarui <code>_onCreate</code> dan <code>_onUpgrade</code>, serta tambahkan <code>incrementCooked(int id)</code> pada FavoriteStore dan FavoriteDatabase:</p>
+                                                <img src="images/laprak9appmob/gambar 59.png" class="report-image wide" alt="Kode favorite_database.dart versi 3 incrementCooked">
+
+                        <p>Tambahkan <code>incrementCooked</code> di <code>lib/providers/favorite_provider.dart</code>.</p>
+                        <p>Tambahkan metode <code>incrementCooked(int id)</code> di dalam FavoriteProvider:</p>
+                                                <img src="images/laprak9appmob/gambar 60.png" class="report-image medium" alt="Kode incrementCooked di favorite_provider.dart">
+
+                        <p>Perbarui <code>lib/pages/favorite_page.dart</code>.</p>
+                        <p>Tampilkan teks "Dimasak X kali" pada subtitle dan tambahkan tombol ikon "Sudah dimasak" pada bagian trailing di setiap item daftar favorit:</p>
+                                                <img src="images/laprak9appmob/gambar 61.png" class="report-image wide" alt="Kode favorite_page.dart Dimasak X kali">
+
+                        <p>Perbarui <code>test/fakes.dart</code> dan <code>test/favorite_database_test.dart</code>.</p>
+                        <p>Di <code>test/fakes.dart</code>, tambahkan implementasi <code>incrementCooked</code> di dalam MemoryFavoriteStore:</p>
+                                                <img src="images/laprak9appmob/gambar 62.png" class="report-image medium" alt="Kode incrementCooked di test/fakes.dart">
+
+                        <p>Di <code>test/favorite_database_test.dart</code>, tambahkan pengujian <code>incrementCooked</code> (dan migrasi versi 3) di dalam <code>void main()</code>:</p>
+                                                <img src="images/laprak9appmob/gambar 63.png" class="report-image medium" alt="Kode unit test incrementCooked di favorite_database_test.dart">
+
+                        <p><strong>Output:</strong></p>
+                        <div class="row g-3 justify-content-center">
+                            <div class="col-md-6 text-center">
+                                                                <img src="images/laprak9appmob/gambar 64.png" class="report-image small" alt="Output Latihan 3 Favorit Dimasak 0 Kali">
+                            </div>
+                            <div class="col-md-6 text-center">
+                                                                <img src="images/laprak9appmob/gambar 65.png" class="report-image small" alt="Output Latihan 3 Favorit Setelah Tombol Sudah Dimasak">
+                            </div>
+                        </div>
+                        <p>
+                            Pada Latihan 3, dilakukan migrasi skema basis data SQLite ke versi 3 dengan menaikkan konstanta <code>_version</code> menjadi 3, memperbarui skema tabel pada <code>_onCreate</code>, serta menambahkan kondisi <code>if (oldVersion &lt; 3)</code> pada metode <code>_onUpgrade</code> untuk menjalankan perintah <code>ALTER TABLE favorites ADD COLUMN cooked_count INTEGER NOT NULL DEFAULT 0</code> agar data resep favorit lama tetap aman dan langsung tampil dengan nilai bawaan "Dimasak 0 kali" tanpa perlu meng-uninstall aplikasi. Penambahan hitungan memasak diimplementasikan melalui properti cookedCount pada model Favorite dan metode <code>incrementCooked(int id)</code> pada FavoriteDatabase yang mengeksekusi kueri atomik <code>db.rawUpdate('UPDATE favorites SET cooked_count = cooked_count + 1 WHERE id = ?', [id])</code>. Metode tersebut kemudian dihubungkan ke FavoriteProvider dan tombol ikon 'Sudah dimasak' pada halaman FavoritePage agar setiap penekanan tombol langsung memperbarui hitungan di antarmuka secara real time sekaligus menyimpannya secara persisten di SQLite, yang seluruh fungsinya juga telah divalidasi menggunakan unit test.
+                        </p>
+                    </div>
+
+                    <h3 class="text-warning mb-3 mt-4">D. Kesimpulan</h3>
+                    <div class="conclusion-text">
+                        <p>
+                            Berdasarkan seluruh rangkaian percobaan dan latihan yang telah dilakukan, pemilihan jenis penyimpanan lokal yang disesuaikan dengan struktur data terbukti meningkatkan kinerja dan keandalan aplikasi ResepKu. Penggunaan SharedPreferencesAsync efektif untuk menyimpan pengaturan ringan yang dapat dimuat secara instan saat aplikasi dibuka, sedangkan basis data SQLite mampu menyimpan objek resep secara utuh sehingga daftar favorit beserta detail bahan dan langkah memasak tetap dapat diakses meskipun perangkat berada dalam mode pesawat. Selain itu, mekanisme migrasi skema pada metode onUpgrade dari versi 1 ke versi 2 dan 3 berhasil menambahkan kolom catatan serta jumlah dimasak secara aman tanpa menghapus data favorit yang sudah ada sebelumnya.
+                        </p>
+                        <p>
+                            Dari sisi arsitektur dan pengujian perangkat lunak, penerapan pola dependency inversion melalui kontrak FavoriteStore serta pembaruan antarmuka optimistis pada Provider menjadikan interaksi pengguna terasa responsif sekaligus memudahkan proses pengujian. Seluruh skenario pengujian fungsional pada emulator Android maupun pengujian otomatis menggunakan perintah flutter test berjalan dengan sukses tanpa galat, membuktikan bahwa integritas, konsistensi, dan persistensi data lokal pada aplikasi telah terjamin dengan baik.
+                        </p>
+                    </div>
+
+                    <a href="https://github.com/BallFord/2411531004_KelasA_AppMob_ResepKu"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn btn-outline-warning fw-bold mt-3">
+                        <i class="fab fa-github me-2"></i>
+                        Lihat Repository GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-white">
+        <div class="container">
+            <p class="mb-3">@ Iqbal Miftahul Fikri - Portofolio</p>
+            <div>
+                <a href="https://wa.me/6281371832190" target="_blank" class="text-white me-3 text-decoration-none"><i class="fab fa-whatsapp fa-lg text-success"></i></a>
+                <a href="https://instagram.com/qbalfkr" target="_blank" class="text-white me-3 text-decoration-none"><i class="fab fa-instagram fa-lg text-danger"></i></a>
+                <a href="mailto:iqbalmiftahulfikri@gmail.com" class="text-white text-decoration-none"><i class="fas fa-envelope fa-lg text-warning"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
